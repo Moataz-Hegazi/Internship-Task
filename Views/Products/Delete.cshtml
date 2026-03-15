@@ -1,0 +1,16 @@
+@model InternshipTask.Models.Product
+
+<h1>Delete Product</h1>
+
+<p>Are you sure you want to delete this product?</p>
+
+<div>
+    <strong>@Model.Name</strong> - @Model.Description - @Model.Price - @Model.Quantity
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit">Delete</button>
+</form>
+
+<a href="/Products/Index">Back to List</a>

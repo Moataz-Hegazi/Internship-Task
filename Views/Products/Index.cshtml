@@ -1,0 +1,30 @@
+@model List<InternshipTask.Models.Product>
+
+<h1>Products</h1>
+<a href="/Products/Create">Create New Product</a>
+
+<table border="1" cellpadding="5">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Description</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Actions</th>
+    </tr>
+
+    @foreach (var p in Model)
+    {
+        <tr>
+            <td>@p.Id</td>
+            <td>@p.Name</td>
+            <td>@p.Description</td>
+            <td>@p.Price</td>
+            <td>@p.Quantity</td>
+            <td>
+                <a href="/Products/Edit/@p.Id">Edit</a> |
+                <a href="/Products/Delete/@p.Id">Delete</a>
+            </td>
+        </tr>
+    }
+</table>
